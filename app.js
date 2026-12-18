@@ -64,6 +64,21 @@ function currentText() {
   return translations[elements.language.value];
 }
 
+function toDateInputValue(date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+function setDefaultCampaignDates() {
+  const today = new Date();
+  const campaignStart = new Date(today.getFullYear(), today.getMonth() - 6, 1);
+  const campaignEnd = new Date(today.getFullYear(), today.getMonth() + 1, 1);
+  elements.start.value = toDateInputValue(campaignStart);
+  elements.end.value = toDateInputValue(campaignEnd);
+}
+
 function setLanguage() {
   const language = elements.language.value;
   document.documentElement.lang = language;
@@ -273,4 +288,5 @@ document.querySelectorAll("#campaign-start, #campaign-end, #total-revenue, #aver
   .forEach((input) => input.addEventListener("input", render));
 elements.currency.addEventListener("change", render);
 elements.language.addEventListener("change", setLanguage);
+setDefaultCampaignDates();
 setLanguage();
