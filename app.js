@@ -42,28 +42,6 @@ const translations = {
     chartDescription: "{months} месецa: {prospects} контакта, {leads} потенциални клиента, {customers} клиента.",
     invalidNumbers: "Въведете оборот и средна стойност на поръчка, по-големи от нула.",
     invalidDates: "Крайната дата трябва да е след началната дата или да съвпада с нея."
-  },
-  de: {
-    language: "Sprache",
-    currency: "Währung",
-    campaignStart: "Kampagnenbeginn",
-    campaignEnd: "Kampagnenende",
-    totalRevenue: "Gesamtumsatz",
-    averageOrder: "Durchschnittlicher Bestellwert",
-    prospects: "Interessenten",
-    leads: "Leads",
-    customers: "Kunden",
-    leadResponseRate: "Antwortquote Leads",
-    prospectResponseRate: "Antwortquote Interessenten",
-    month: "Monat",
-    people: "Personen",
-    chartTitle: "Monatliche Prognose",
-    usd: "$ US-Dollar",
-    euro: "€ Euro",
-    bgn: "лв Bulgarischer Lew",
-    chartDescription: "{months} Monate: {prospects} Interessenten, {leads} Leads, {customers} Kunden.",
-    invalidNumbers: "Geben Sie einen Gesamtumsatz größer als null und einen durchschnittlichen Bestellwert größer als null ein.",
-    invalidDates: "Das Kampagnenende muss am oder nach dem Kampagnenbeginn liegen."
   }
 };
 
@@ -102,7 +80,7 @@ function monthCount(startValue, endValue) {
 }
 
 function formatNumber(number) {
-  const locales = { en: "en-US", bg: "bg-BG", de: "de-DE" };
+  const locales = { en: "en-US", bg: "bg-BG" };
   return new Intl.NumberFormat(locales[elements.language.value] || "en-US", {
     maximumFractionDigits: 0
   }).format(number);
