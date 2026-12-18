@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172131">
+  <title>LeadPredictor</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="dashboard">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="LeadPredictor home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M5 7h22v4l-8 9v7l-6 3v-10l-8-9z"/></svg>
+        </span>
+        <span class="brand-name"><strong>Lead</strong>Predictor</span>
+      </a>
+
+      <form class="settings" id="settings-form">
+        <label class="field">
+          <span data-i18n="language">Language</span>
+          <select id="language">
+            <option value="en">🇺🇸 English</option>
+            <option value="bg">🇧🇬 Български</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span data-i18n="currency">Currency</span>
+          <select id="currency">
+            <option value="USD">$ US Dollar</option>
+            <option value="EUR">€ Euro</option>
+            <option value="BGN">лв Bulgarian Lev</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span data-i18n="campaignStart">Campaign Start</span>
+          <input id="campaign-start" type="date" value="2026-05-08">
+        </label>
+
+        <label class="field">
+          <span data-i18n="campaignEnd">Campaign End</span>
+          <input id="campaign-end" type="date" value="2026-11-04">
+        </label>
+
+        <label class="field">
+          <span data-i18n="totalRevenue">Total Revenue</span>
+          <span class="money-input">
+            <span class="currency-prefix" aria-hidden="true">$</span>
+            <input id="total-revenue" type="number" min="1" step="any" value="10000" inputmode="decimal">
+          </span>
+        </label>
+
+        <label class="field">
+          <span data-i18n="averageOrder">Avg. Order Value</span>
+          <span class="money-input">
+            <span class="currency-prefix" aria-hidden="true">$</span>
+            <input id="average-order" type="number" min="0.01" step="any" value="1000" inputmode="decimal">
+          </span>
+        </label>
+      </form>
+    </aside>
+
+    <section class="workspace" aria-label="Lead forecast dashboard">
+      <section class="overview panel" aria-label="Monthly forecast">
+        <div class="chart-wrap">
+          <svg id="forecast-chart" role="img" aria-labelledby="chart-title chart-description"></svg>
+          <div class="chart-tooltip" id="chart-tooltip" role="status" hidden></div>
+        </div>
+        <div class="summary-cards" aria-live="polite">
+          <article class="summary-card prospects-card">
+            <div class="card-heading">
+              <span class="card-icon" aria-hidden="true">▰</span>
+              <h2 data-i18n="prospects">Prospects</h2>
+              <span class="card-percent" id="prospects-percent">100%</span>
+            </div>
+            <p class="card-number" id="prospects-total">125</p>
+            <div class="progress-track"><span id="prospects-progress"></span></div>
+          </article>
+          <article class="summary-card leads-card">
+            <div class="card-heading">
+              <span class="card-icon person-icon" aria-hidden="true">●</span>
+              <h2 data-i18n="leads">Leads</h2>
+              <span class="card-percent" id="leads-percent">20%</span>
+            </div>
+            <p class="card-number" id="leads-total">25</p>
+            <div class="progress-track"><span id="leads-progress"></span></div>
+          </article>
+          <article class="summary-card customers-card">
+            <div class="card-heading">
+              <span class="card-icon" aria-hidden="true">★</span>
+              <h2 data-i18n="customers">Customers</h2>
+              <span class="card-percent" id="customers-percent">8%</span>
+            </div>
+            <p class="card-number" id="customers-total">10</p>
+            <div class="progress-track"><span id="customers-progress"></span></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="rates panel" aria-label="Response rates">
+        <label class="rate-control" for="lead-rate">
+          <span class="rate-label" data-i18n="leadResponseRate">Lead Response Rate</span>
+          <input id="lead-rate" type="range" min="1" max="100" value="40">
+          <output id="lead-rate-output" for="lead-rate">40.00%</output>
+        </label>
+        <label class="rate-control" for="prospect-rate">
+          <span class="rate-label" data-i18n="prospectResponseRate">Prospect Response Rate</span>
+          <input id="prospect-rate" type="range" min="1" max="100" value="20">
+          <output id="prospect-rate-output" for="prospect-rate">20.00%</output>
+        </label>
+      </section>
+      <p class="validation-message" id="validation-message" role="alert" hidden></p>
+    </section>
+  </main>
+</body>
+</html>
