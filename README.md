@@ -8,7 +8,7 @@ LeadPredictor is a responsive dashboard for forecasting monthly leads, prospects
 - Estimate leads and prospects using configurable response rates
 - View monthly forecast data in an interactive chart
 - Select campaign start and end dates
-- Switch between USD, EUR, and Bulgarian lev currencies
+- Switch between USD, EUR, and CNY currencies
 - Use English, Bulgarian, or German interface translations
 - Receive validation feedback for invalid values and date ranges
 
