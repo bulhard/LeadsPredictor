@@ -135,11 +135,11 @@ body {
 .axis-label { fill: #f2f4f7; font-size: 10px; font-weight: 600; }
 .axis-title { fill: #e6e9ee; font-size: 11px; font-weight: 650; }
 .grid-line { stroke: rgba(192, 201, 214, .13); stroke-width: 1; }
-.bar-prospects { fill: #66707f; }
-.bar-leads { fill: #858e9d; }
-.bar-customers { fill: #b5bdc9; }
+.bar-prospects { fill: url(#prospects-gradient); }
+.bar-leads { fill: url(#leads-gradient); }
+.bar-customers { fill: url(#customers-gradient); }
 .chart-row { cursor: pointer; outline: none; }
-.chart-row:focus .bar-prospects, .chart-row:hover .bar-prospects { fill: #778292; }
+.chart-row:focus .bar-prospects, .chart-row:hover .bar-prospects { fill: url(#prospects-hover-gradient); }
 
 .chart-tooltip {
   position: absolute;
@@ -148,7 +148,7 @@ body {
   padding: 9px 10px;
   border: 1px solid #d5d9df;
   color: #f6f7fa;
-  background: #566170;
+  background: linear-gradient(115deg, #315f91, #4d82b8);
   box-shadow: 0 4px 12px #111a28aa;
   font-size: 12px;
   line-height: 1.25;
@@ -161,10 +161,10 @@ body {
   padding: 16px;
   border-radius: 9px;
   color: #f5f6f8;
-  background: linear-gradient(115deg, #626d7c, #6e7886);
+  background: linear-gradient(115deg, #315f91, #4d82b8);
 }
-.leads-card { background: linear-gradient(115deg, #808a99, #8993a1); }
-.customers-card { color: #1b2533; background: linear-gradient(115deg, #b8c0cc, #c2c9d3); }
+.leads-card { background: linear-gradient(115deg, #3f73a5, #75a4ce); }
+.customers-card { color: #14263a; background: linear-gradient(115deg, #89b4db, #b4d1ea); }
 .card-heading { display: flex; align-items: center; gap: 8px; }
 .card-heading h2 { margin: 0; font-size: 18px; font-weight: 600; }
 .card-icon {
