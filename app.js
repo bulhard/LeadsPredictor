@@ -16,6 +16,7 @@ const translations = {
     chartTitle: "Monthly forecast",
     usd: "$ US Dollar",
     euro: "€ Euro",
+    cny: "¥ Chinese Yuan",
     chartDescription: "{months} months: {prospects} prospects, {leads} leads, {customers} customers.",
     invalidNumbers: "Enter a total revenue greater than zero and an average order value greater than zero.",
     invalidDates: "Campaign end date must be on or after the start date."
@@ -37,13 +38,14 @@ const translations = {
     chartTitle: "Месечна прогноза",
     usd: "$ Американски долар",
     euro: "€ Евро",
+    cny: "¥ Китайски юан",
     chartDescription: "{months} месецa: {prospects} контакта, {leads} потенциални клиента, {customers} клиента.",
     invalidNumbers: "Въведете оборот и средна стойност на поръчка, по-големи от нула.",
     invalidDates: "Крайната дата трябва да е след началната дата или да съвпада с нея."
   }
 };
 
-const currencySymbols = { USD: "$", EUR: "€" };
+const currencySymbols = { USD: "$", EUR: "€", CNY: "¥" };
 const elements = {
   language: document.querySelector("#language"),
   currency: document.querySelector("#currency"),
