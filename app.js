@@ -138,6 +138,23 @@ function drawChart(totals, months) {
   chart.setAttribute("viewBox", "0 0 600 400");
   chart.setAttribute("preserveAspectRatio", "xMidYMid meet");
 
+  const defs = svgElement("defs");
+  const gradients = [
+    ["prospects-gradient", "#315f91", "#5b91c4"],
+    ["leads-gradient", "#4d82b8", "#86b1d7"],
+    ["customers-gradient", "#89b4db", "#c2dafa"],
+    ["prospects-hover-gradient", "#3f73a5", "#6e9ec9"]
+  ];
+  gradients.forEach(([id, startColor, endColor]) => {
+    const gradient = svgElement("linearGradient", { id, x1: "0%", y1: "0%", x2: "100%", y2: "0%" });
+    gradient.append(
+      svgElement("stop", { offset: "0%", "stop-color": startColor }),
+      svgElement("stop", { offset: "100%", "stop-color": endColor })
+    );
+    defs.append(gradient);
+  });
+  chart.append(defs);
+
   const title = svgElement("title", { id: "chart-title" }, currentText().chartTitle);
   const description = svgElement("desc", { id: "chart-description" },
     currentText().chartDescription
